@@ -1,26 +1,51 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-cream: #fef9f3;
+  --bg-soft: #fff8f0;
+  --pink-primary: #ff8fab;
+  --pink-soft: #ffc2d1;
+  --pink-pale: #fff0f3;
+  --lavender: #e0c3fc;
+  --mint: #b8f3d4;
+  --peach: #ffd6a5;
+  --sky: #a8dadc;
+  --text-dark: #2d2a32;
+  --text-soft: #6b6573;
+  --shadow-soft: rgba(255, 143, 171, 0.15);
+  --background: var(--bg-cream);
+  --foreground: var(--text-dark);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'DM Sans', sans-serif;
+  background: #1a1625;
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+section[id], div[id] {
+  scroll-margin-top: 57px;
+}
+
+@keyframes sparkleOut {
+  0%   { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0) translateY(-20px); }
 }
